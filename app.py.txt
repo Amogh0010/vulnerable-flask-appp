@@ -1,6 +1,5 @@
 from flask import Flask, request
 import sqlite3
-import os
 
 app = Flask(__name__)
 
@@ -17,14 +16,5 @@ def user():
     cur.execute(query)
 
     return str(cur.fetchall())
-
-@app.route("/cmd")
-def cmd():
-
-    command = request.args.get("cmd")
-
-    os.system(command)
-
-    return "Executed"
 
 app.run(debug=True)
